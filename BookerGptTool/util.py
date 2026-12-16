@@ -250,16 +250,17 @@ def read_pdf_text(data):
     ])
     return cont
 
-def json_dump_model(obj) -> str:
-    """将对象（含 pydantic 模型/列表）序列化为 JSON 字符串。"""
+def _to_serializable(obj):
+    """将对象（含 pydantic 模型/嵌套列表）递归转换为可 JSON/YAML 序列化的数据。"""
     if isinstance(obj, BaseModel):
-        obj = obj.model_dump()
-    elif isinstance(obj, list):
-        obj = [
-            it.dict() if isinstance(it, BaseModel) else it
-            for it in obj
-        ]
-    return json.dumps(obj, ensure_ascii=False)
+        return obj.model_dump()
+    if isinstance(obj, list):
+        return [_to_serializable(it) for it in obj]
+    return obj
+
+def json_dump_model(obj) -> str:
+    """将对象（含 pydantic 模型/列表/嵌套列表）序列化为 JSON 字符串。"""
+    return json.dumps(_to_serializable(obj), ensure_ascii=False)
 
 def json_load_model(text: str, model: Type[BaseModel]):
     """将 JSON 文本解析为指定 pydantic 模型。"""
@@ -288,14 +289,8 @@ def read_text(fname: str) -> str:
     return text
 
 def write_yaml_model(fname: str, obj: Any) -> None:
-    """将对象（含 pydantic 模型/列表）以 YAML 形式写入 fname。"""
-    if isinstance(obj, BaseModel):
-        obj = obj.dict()
-    elif isinstance(obj, list):
-        obj = [
-            it.dict() if isinstance(it, BaseModel) else it
-            for it in obj
-        ]
+    """将对象（含 pydantic 模型/列表/嵌套列表）以 YAML 形式写入 fname。"""
+    obj = _to_serializable(obj)
     os.makedirs(path.dirname(fname), exist_ok=True)
     with open(fname, 'w', encoding='utf8') as f:
         yaml.safe_dump(obj, f, allow_unicode=True, sort_keys=False)
