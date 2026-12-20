@@ -5,8 +5,9 @@ import os
 from . import __version__
 from . import (
     call,
-    infer, 
+    infer,
     forward,
+    ps,
 )
 
 
@@ -76,6 +77,7 @@ def main():
     call.reg_subparser(subparsers)
     infer.reg_subparser(subparsers)
     forward.reg_subparser(subparsers)
+    ps.reg_subparser(subparsers)
 
     args = parser.parse_args()
     args.func(args)
