@@ -1,6 +1,7 @@
 import pymupdf as pymu
 import ctypes
 import sys
+import psutil
 import pyturndown
 import httpx
 import os
@@ -331,3 +332,16 @@ def rec_code_block(md: str, blocks: List[str]) -> str:
     for i, b in enumerate(blocks):
         md = md.replace(f'[PRE{i}]', b)
     return md
+
+
+def kill_by_port(port: int) -> int:
+    """杀掉占用给定端口的进程，返回被杀掉的进程数量。"""
+    killed = 0
+    for proc in psutil.process_iter(['pid', 'name']):
+        conns = proc.connections(kind='inet')
+        for conn in conns:
+            if conn.laddr.port == port:
+                psutil.Process(proc.info['pid']).kill()
+                killed += 1
+                break
+    return killed

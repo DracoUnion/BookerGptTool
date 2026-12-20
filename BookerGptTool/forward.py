@@ -7,6 +7,7 @@ import random
 from os import path
 import logging
 import waitress
+from .util import kill_by_port
 
 logging.basicConfig(
     level=logging.INFO, 
@@ -17,6 +18,9 @@ logger = logging.getLogger(__name__)
 def forward(args):
     if args.debug:
         logger.setLevel(logging.DEBUG)
+    if args.force:
+        killed = kill_by_port(args.listen_port)
+        logger.info(f'force: 已杀掉占用端口 {args.listen_port} 的进程 {killed} 个')
     keys = yaml.safe_load(
         open(args.fname, encoding='utf8').read())
 
@@ -105,5 +109,6 @@ def reg_subparser(subparsers):
     forward_parser.add_argument("-lh", "--listen-host", type=str, default='localhost', help="监听地址")
     forward_parser.add_argument("-lp", "--listen-port", type=int, default=5000, help="监听端口")
     forward_parser.add_argument("-w", "--waitress", action='store_true', help="使用 waitress 服务")
+    forward_parser.add_argument("-f", "--force", action='store_true', help="启动前杀掉占用监听端口的进程")
     forward_parser.add_argument("-t", "--threads", type=int, default=8, help="线程数")
     forward_parser.set_defaults(func=forward)
