@@ -80,6 +80,7 @@ def main():
     ps.reg_subparser(subparsers)
 
     args = parser.parse_args()
+    setup_debug_logging(args)
     args.func(args)
     
 if __name__ == '__main__': main()
