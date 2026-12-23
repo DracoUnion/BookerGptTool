@@ -8,6 +8,7 @@ from . import (
     infer,
     forward,
     ps,
+    hf2gguf,
 )
 
 
@@ -78,6 +79,7 @@ def main():
     infer.reg_subparser(subparsers)
     forward.reg_subparser(subparsers)
     ps.reg_subparser(subparsers)
+    hf2gguf.reg_subparser(subparsers)
 
     args = parser.parse_args()
     setup_debug_logging(args)
