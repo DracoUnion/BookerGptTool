@@ -9,6 +9,7 @@ from . import (
     forward,
     ps,
     hf2gguf,
+    train,
 )
 
 
@@ -80,6 +81,7 @@ def main():
     forward.reg_subparser(subparsers)
     ps.reg_subparser(subparsers)
     hf2gguf.reg_subparser(subparsers)
+    train.reg_subparser(subparsers)
 
     args = parser.parse_args()
     setup_debug_logging(args)
