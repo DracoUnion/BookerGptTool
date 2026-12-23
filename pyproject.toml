@@ -44,6 +44,7 @@ dependencies = [
     "imgyaso",
     "opencv-python",
     "numpy",
+    "gguf",
     "pillow",
     "flask",
     "ebooklib",
