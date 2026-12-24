@@ -23,7 +23,7 @@ def check_batch_handle(args):
 def call_handle(args):
     print(args)
     llm = OpenAIClient.from_args(args)
-    ans = llm.ask_chatgpt_retry(args.ques, args.model, args)
+    ans = llm.ask_chatgpt_retry(args.ques, args.oai_model, args)
     print(ans)
 
 

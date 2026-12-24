@@ -8,7 +8,7 @@ def tr_infer(dit, args, write_callback):
         llm = OpenAIClient.from_args(args)
         ques = render_prompt(args.prompt, **dit)
         dit[args.ques_col] = ques
-        ans = llm.ask_chatgpt_retry(ques, args.model, args)
+        ans = llm.ask_chatgpt_retry(ques, args.oai_model, args)
         ans = fix_lists(ans)
         dit[args.ans_col] = ans
         write_callback()

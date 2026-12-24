@@ -51,14 +51,14 @@ def view_gguf(args):
         logging.basicConfig(level=logging.DEBUG if args.debug else logging.INFO,
                             format='[%(levelname)s] %(message)s')
 
-    if not path.isfile(args.model):
-        logger.error(f'文件不存在: {args.model}')
+    if not path.isfile(args.oai_model):
+        logger.error(f'文件不存在: {args.oai_model}')
         sys.exit(1)
 
-    reader = GGUFReader(args.model, 'r')
+    reader = GGUFReader(args.oai_model, 'r')
     arch = reader.get_field('general.architecture')
     arch = arch.contents() if arch else '?'
-    logger.info(f"加载 {args.model}: 架构={arch}，键值对={len(reader.fields)}，张量={len(reader.tensors)}")
+    logger.info(f"加载 {args.oai_model}: 架构={arch}，键值对={len(reader.fields)}，张量={len(reader.tensors)}")
 
     if args.json:
         _dump_json(reader, args)
@@ -91,7 +91,7 @@ def view_gguf(args):
 def _dump_json(reader, args):
     from gguf import GGUFValueType
     result = {
-        'file': args.model,
+        'file': args.oai_model,
         'endian': reader.endianess.name,
         'kv_count': len(reader.fields),
         'tensor_count': len(reader.tensors),
